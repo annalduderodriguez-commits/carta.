@@ -1,0 +1,81 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Secreta </title>
+  <link rel="stylesheet" href="index.css">
+  
+</head>
+<body>
+
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 20 de agosto 2025 </h3>
+    <h4>💌 Mi Querido Dani </h4>
+    <p>
+      Quiero que sepas lo feliz que soy por tenerte en mi vida.
+      Desde que llegaste, todo cambió para mejor. Me haces sentir tranquila, cuidada y acompañada de una forma que nunca antes había sentido.
+    </p>
+    <p>
+      Aunque tu y yo no seamos nada igual te tengo un gran cariño a ti ya toda tu familia 
+      no se si sabras que me gustas pero aveces soy muy obvia JEJEJE pero igual no se si te gusta 
+      por que creo que te gusta otra chica lamentablemente pero yo me hago la loca como si no me gustaras pero en realidad me gustas mucho solo que intento disimular delante de tus hermanas
+
+    </p>
+    <p>
+      No sé cómo explicarlo, pero contigo mi corazón está en paz. Eres mi alegría diaria
+      y la razón de tantas sonrisas.
+    </p>
+    <p>
+      Te amo profundamente. ♡
+    </p>
+  </div>
+</div>
+
+<script>
+  const correctPassword = '1202';
+  let input = '';
+
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+    }
+
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
